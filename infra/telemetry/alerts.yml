@@ -1,0 +1,26 @@
+groups:
+  - name: energy_forecast_alerts
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ $labels.instance }} is down"
+
+      - alert: HighErrorRate
+        expr: rate(energy_forecast_schema_validation_failures_total[5m]) > 0.05
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High validation failure rate on {{ $labels.instance }}"
+
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, rate(energy_forecast_request_latency_seconds_bucket[5m])) > 0.5
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 latency on {{ $labels.instance }}"
