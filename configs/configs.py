@@ -10,7 +10,7 @@ class SparkConfig:
 
 @dataclass(init=False, frozen=True)
 class PathsConfig:
-    raw_data_path:           str = "data/household_power_consumption.txt.gz"
+    raw_data_path:           str = "data/household_power_consumption.txt"
     preprocessing_data_path: str = "data/preprocessing/"
     features_data_path:      str = "data/features/"
     

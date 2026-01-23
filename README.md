@@ -4,6 +4,11 @@ This project forecasts household power consumption using XGBoost. It includes a 
 
 ## Getting Started
 
+First, unzip the dataset:
+```bash
+gzip -dk data/household_power_consumption.txt.gz
+```
+
 Start the Docker network:
 ```bash
 docker-compose -f infra/docker/docker-compose.yml up -d --build
